@@ -35,7 +35,7 @@ class Spikes:
 
     Attributes:
         addresses (int[]): Address of each spike.
-        timestamps (int[]): Timestamp of each spike.
+        timestamps (int[]): Timestamp of each spike, in ticks of Okaertool.TIMESTAMP_TICK_US microseconds.
     Note:
         Both lists are matched: timestamps[i] is the timestamp of the spike with address addresses[i].
     """
@@ -80,6 +80,10 @@ class Okaertool:
     TIMESTAMP_BITS_WIDTH = 32  # Must match TIMESTAMP_BITS_WIDTH in okt_global_pkg.vhd
     TIMESTAMP_WRAP_VALUE = 1 << TIMESTAMP_BITS_WIDTH  # Added to global_timestamp on each overflow marker
     TIMESTAMP_OVERFLOW_MARKER = (1 << TIMESTAMP_BITS_WIDTH) - 1  # 0xFFFFFFFF in both the timestamp and address words
+
+    # The timestamp counter (okt_ecu.vhd) runs on okClk, the 100.8 MHz FrontPanel host interface clock, not at 100 MHz
+    TIMESTAMP_CLOCK_HZ = 100_800_000
+    TIMESTAMP_TICK_US = 1e6 / TIMESTAMP_CLOCK_HZ  # ~0.00992 us per tick. Use it as ts_tick in pyNAVIS
 
     # USB parameters
     USB_BLOCK_SIZE = 16 * 1024  # Updated in init() according to the USB speed

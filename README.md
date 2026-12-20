@@ -69,3 +69,5 @@ The package is supported on Windows, Linux and MacOS.
 # Example of usage
 To use the python package, you will need to import the pyokaertool module in your python script. You can then create an instance of the OkaerTool class and use its methods to interact with the device. In the test folder of the python_package, you can find some example scripts (python notebook) that demonstrate how to use the package.
 
+Timestamps are counted with `okClk`, the 100.8 MHz FrontPanel clock, so one tick is 1/100.8 us (~9.92 ns), not 10 ns. Use `Okaertool.TIMESTAMP_TICK_US` to convert them to microseconds, for example as `ts_tick` in pyNAVIS.
+
